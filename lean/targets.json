@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115009-E1A6-HannaA381363BilateralProductCubicModFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the normalized generating series with $a(0)=1$ specified by\n\n$$\n\\frac{1}{2}=\\sum_{j\\in\\mathbb{Z}} x^j A(x)^j\\bigl(A(x)^j+x\\bigr)^{3j-1}\\bigl(x^j+A(x)\\bigr)^{3j-1}.\n$$\n\nProve that $a(n)\\equiv 2\\pmod{4}$ for every integer $n>0$.",
+          "title": "Hanna’s modulo four conjecture for the cubic bilateral product (OEIS A381363)",
+          "value": "The conjecture specifies the reduction of the entire generating series modulo four as $1+2x/(1-x)$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ 是满足下式且 $a(0)=1$ 的归一化生成级数。\n\n$$\n\\frac{1}{2}=\\sum_{j\\in\\mathbb{Z}} x^j A(x)^j\\bigl(A(x)^j+x\\bigr)^{3j-1}\\bigl(x^j+A(x)\\bigr)^{3j-1}.\n$$\n\n证明对每个正整数 $n$，都有 $a(n)\\equiv 2\\pmod{4}$。",
+          "title": "Hanna 的三次双边乘积系数模四猜想（OEIS A381363）",
+          "value": "该猜想把整个生成级数模四的约化刻画为 $1+2x/(1-x)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A381363, COMMENTS, sole conjecture (“Conjecture: for n > 0, a(n) == 2 (mod 4).”). NAME and FORMULA (1) give the bilateral equation. OFFSET and EXAMPLE give the index and a(0) = 1. The AUTHOR line credits Paul D. Hanna and is dated February 21, 2025.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited with the OEIS conjecture. TrureTuring’s fixed Lean declaration hanna_conjecture_a381363 proves the congruence in every positive degree. Its generating_equation and generating_unique declarations identify its series with the OEIS defining equation.",
+        "revision": "24b90286f4aca9f7bae9cd95e83792e3c50a991d",
+        "sha256": "4d012da4486c357533e098d67e9f9f03bc2988f3ac81cb8c11cd1928bad0f99e"
+      },
+      "state": "preparing",
+      "target_digest": "84e08a1877bec02620a69de33a245b7b5a3b4316f1caacaa20478b054b66e61e"
+    }
+  }
 }
