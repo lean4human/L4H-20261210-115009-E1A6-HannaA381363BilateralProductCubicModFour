@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the normalized generating series with $a(0)=1$ specified by",
+      "id": "integer-series-normalization",
+      "lean_fragment": "PowerSeries.constantCoeff A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{1}{2}=\\sum_{j\\in\\mathbb{Z}} x^j A(x)^j\\bigl(A(x)^j+x\\bigr)^{3j-1}\\bigl(x^j+A(x)\\bigr)^{3j-1}.\n$$",
+      "id": "cubic-bilateral-identity",
+      "lean_fragment": "  x ^ j * B ^ j * (B ^ j + x) ^ ((3 : ℤ) * j - 1) *\n    (x ^ j + B) ^ ((3 : ℤ) * j - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bilateral sum is interpreted coefficientwise in $\\mathbb{Q}((x))$, with integer exponents.",
+      "id": "rational-laurent-interpretation",
+      "lean_fragment": "noncomputable def HannaA381363.embed : PowerSeries ℤ →+* LaurentSeries ℚ :=\n  (HahnSeries.ofPowerSeries ℤ ℚ).comp (PowerSeries.map (Int.castRingHom ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a degree $N\\ge 0$, its coefficient of $x^N$ is computed by summing over $-K\\le j\\le K$ for any integer $K\\ge N$.",
+      "id": "finite-coefficient-window",
+      "lean_fragment": "∀ N K : ℕ, N ≤ K →\n      (∑ j ∈ Finset.Icc (-(K : ℤ)) K,\n        (HannaA381363.laurentTerm A j).coeff (N : ℤ)) =\n      if N = 0 then (1 / 2 : ℚ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)\\equiv 2\\pmod{4}$ for every integer $n>0$.",
+      "id": "positive-index-congruence",
+      "lean_fragment": "∀ A : PowerSeries ℤ, HannaA381363.IsGeneratingSeries A →\n    ∀ n : ℕ, 0 < n → PowerSeries.coeff n A % 4 = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-24b90286f4aca9f7bae9cd95e83792e3c50a991d",
+  "reading": {
+    "en": {
+      "contribution": "The target identifies the source series by its literal rational Laurent coefficient equation and normalization, then states the modulo-four congruence for all positive degrees. The upstream existence and uniqueness results establish that the series so specified is the intended one.",
+      "credit": "Paul D. Hanna proposed the conjecture in the OEIS entry A381363, whose AUTHOR line is dated February 21, 2025. The fixed TrureTuring declaration proves the full assertion.",
+      "motivation": "The A381363 conjecture asks for a uniform residue law for every positive coefficient of the normalized integer generating series defined by a cubic bilateral product.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the normalized generating series with $a(0)=1$ specified by\n\n$$\n\\frac{1}{2}=\\sum_{j\\in\\mathbb{Z}} x^j A(x)^j\\bigl(A(x)^j+x\\bigr)^{3j-1}\\bigl(x^j+A(x)\\bigr)^{3j-1}.\n$$\n\nProve that $a(n)\\equiv 2\\pmod{4}$ for every integer $n>0$.",
+      "title": "Hanna’s modulo four conjecture for the cubic bilateral product (OEIS A381363)"
+    },
+    "zh": {
+      "contribution": "目标按有理 Laurent 级数的逐系数双边方程和常数项归一化刻画整数生成级数，并断言全部正指标系数模四余二。上游存在性和唯一性声明把该刻画与已证的具体级数连接起来。",
+      "credit": "OEIS A381363 的 COMMENTS 将此结论列为猜想，AUTHOR 署名 Paul D. Hanna 且日期为 2025 年 2 月 21 日。完整形式化证明归功于固定版本的 TrureTuring。",
+      "motivation": "A381363 猜想要求刻画三次双边乘积方程所确定的归一化整数生成级数的所有正指标系数模四的余数。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ 是满足下式且 $a(0)=1$ 的归一化生成级数。\n\n$$\n\\frac{1}{2}=\\sum_{j\\in\\mathbb{Z}} x^j A(x)^j\\bigl(A(x)^j+x\\bigr)^{3j-1}\\bigl(x^j+A(x)\\bigr)^{3j-1}.\n$$\n\n证明对每个正整数 $n$，都有 $a(n)\\equiv 2\\pmod{4}$。",
+      "title": "Hanna 的三次双边乘积系数模四猜想（OEIS A381363）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115009-E1A6-HannaA381363BilateralProductCubicModFour",
+  "review_scope": {
+    "boundary_cases": "At N=K=0 the sole term contributes 1/2, and normalization fixes a(0)=1. The congruence starts at n=1. For negative j the rewritten term has degree at least 3j², and positive j has order j, justifying the window.",
+    "correspondence": {
+      "conclusion": "The target asserts the original positive-index congruence, with integer remainder modulo the positive modulus four equal to two. The assertion is universal without any upper bound.",
+      "correspondence": "The two source factors, both exponents 3j−1, and rational constant 1/2 match exactly. Finite-window and Laurent normalization imply the bilateral expression has no negative-degree terms and its coefficients stabilize, so the finite-window equality agrees with the formal equation.",
+      "definitions": "A is an integer formal power series. The local embedding and Laurent term agree with upstream lines 240–241 and 260–264 at c=3. Degree extraction uses the Laurent coefficient map.",
+      "hypotheses": "The normalization and the equality of every nonnegative-degree coefficient for every sufficiently wide symmetric integer window constitute IsGeneratingSeries. They specify the source series.",
+      "reviewer": "site-review-l5Y0UIOdwqAx5nU7fdkmzm7r5KfV5hGw6Iry7FSdE4M",
+      "scope": "Only the c=3 A381363 conjecture is registered. The c=2 A381362 conjecture is a separate source item. The archived general theorem for c≥2 is later solution evidence, and FORMULA (2) describes the same generating series.",
+      "source_statement": "OEIS A381363, COMMENTS line 200, claims for n>0 that a(n)==2 (mod 4). NAME line 131 and FORMULA (1) line 243 supply the cubic bilateral equation. EXAMPLE line 261 starts at a(0)=1."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the equation directly. The proposed separate Solution.lean cites fixed TrureTuring generating_unique and hanna_conjecture_a381363, with coefficients identified by generatingSeries and PowerSeries.coeff_mk. Server elaboration and topic CI remain pending.",
+    "domains": "A belongs to PowerSeries ℤ, its image belongs to LaurentSeries ℚ, the summation index and all literal exponents are integers, and N, K and n are naturals. K≥N and n>0 recover the original applicable ranges.",
+    "nonvacuity": "The fixed upstream generating_equation c hc at c=3 supplies a solution fulfilling both conjuncts. generating_unique c hc at c=3 identifies every such A with generatingSeries 3.",
+    "preparer": "site-publication-24b90286f4aca9f7bae9cd95e83792e3c50a991d",
+    "reviewer": "site-review-l5Y0UIOdwqAx5nU7fdkmzm7r5KfV5hGw6Iry7FSdE4M",
+    "source_sha256": "4d012da4486c357533e098d67e9f9f03bc2988f3ac81cb8c11cd1928bad0f99e",
+    "target_digest": "84e08a1877bec02620a69de33a245b7b5a3b4316f1caacaa20478b054b66e61e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A381363, COMMENTS, sole conjecture (“Conjecture: for n > 0, a(n) == 2 (mod 4).”). NAME and FORMULA (1) give the bilateral equation. OFFSET and EXAMPLE give the index and a(0) = 1. The AUTHOR line credits Paul D. Hanna and is dated February 21, 2025.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited with the OEIS conjecture. TrureTuring’s fixed Lean declaration hanna_conjecture_a381363 proves the congruence in every positive degree. Its generating_equation and generating_unique declarations identify its series with the OEIS defining equation.",
+    "revision": "24b90286f4aca9f7bae9cd95e83792e3c50a991d",
+    "sha256": "4d012da4486c357533e098d67e9f9f03bc2988f3ac81cb8c11cd1928bad0f99e"
+  },
+  "source_digest": "4d012da4486c357533e098d67e9f9f03bc2988f3ac81cb8c11cd1928bad0f99e",
+  "sources": {
+    "README.md": {
+      "sha256": "4d012da4486c357533e098d67e9f9f03bc2988f3ac81cb8c11cd1928bad0f99e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def HannaA381363.embed : PowerSeries ℤ →+* LaurentSeries ℚ :=\n  (HahnSeries.ofPowerSeries ℤ ℚ).comp (PowerSeries.map (Int.castRingHom ℚ))\n\nnoncomputable def HannaA381363.laurentTerm (A : PowerSeries ℤ) (j : ℤ) :\n    LaurentSeries ℚ :=\n  let x := HannaA381363.embed PowerSeries.X\n  let B := HannaA381363.embed A\n  x ^ j * B ^ j * (B ^ j + x) ^ ((3 : ℤ) * j - 1) *\n    (x ^ j + B) ^ ((3 : ℤ) * j - 1)\n\ndef HannaA381363.IsGeneratingSeries (A : PowerSeries ℤ) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧\n    ∀ N K : ℕ, N ≤ K →\n      (∑ j ∈ Finset.Icc (-(K : ℤ)) K,\n        (HannaA381363.laurentTerm A j).coeff (N : ℤ)) =\n      if N = 0 then (1 / 2 : ℚ) else 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, HannaA381363.IsGeneratingSeries A →\n    ∀ n : ℕ, 0 < n → PowerSeries.coeff n A % 4 = 2\n",
+    "state": "preparing",
+    "target_digest": "84e08a1877bec02620a69de33a245b7b5a3b4316f1caacaa20478b054b66e61e"
+  },
+  "target_id": "proposition"
+}

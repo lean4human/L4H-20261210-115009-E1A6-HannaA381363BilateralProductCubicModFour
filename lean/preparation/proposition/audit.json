@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OFFSET is 0,2 and EXAMPLE starts with 1. The degree-zero term is fixed by normalization and is excluded from the positive-index congruence.",
+      "clause": "integer-series-normalization",
+      "conclusion": "The modulus-four assertion concerns that normalized series, and applies to every such A. Upstream generating_unique at c=3 ensures it is the unique specified series.",
+      "definitions": "PowerSeries ℤ represents the integer formal series A(x) with coefficients PowerSeries.coeff n A. The constantCoeff field is its degree-zero coefficient.",
+      "dependencies": "The equation and existence/uniqueness declarations at upstream lines 386–391 and 454–460 link PowerSeries ℤ to the source-defined coefficients.",
+      "hypotheses": "IsGeneratingSeries A explicitly conjoins constantCoeff A = 1 with the bilateral coefficient identity, matching the normalization in the OEIS example.",
+      "nonvacuity": "Upstream generating_equation at c=3 constructs a normalized integer solution and establishes the literal coefficient equation, so the antecedent is satisfiable.",
+      "quantifiers": "The target universally quantifies A over PowerSeries ℤ and then quantifies its positive-degree coefficient indices. The source describes the normalized generating series.",
+      "scope_and_credit": "Paul D. Hanna is credited for the A381363 conjecture. The integral formal series construction and uniqueness belong to the fixed TrureTuring formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The j=0 term is (1+x)^(-1)(1+A)^(-1). Negative indices are retained in the closed window and use integer exponents, including negative exponents.",
+      "clause": "cubic-bilateral-identity",
+      "conclusion": "The coefficients of the sum equal those of the constant rational series 1/2. This is NAME and FORMULA (1), with the bound variable renamed from n to j.",
+      "definitions": "The Laurent term uses j : ℤ, x = embed X and B = embed A. The two factors are B^j+x and x^j+B, both with exponent (3:ℤ)*j-1.",
+      "dependencies": "The local laurentTerm is textually the specialization c=3 of upstream lines 260–264, with the same embedding at lines 240–241.",
+      "hypotheses": "A is normalized at degree zero, so A is a unit in the rational series field. Rational Laurent series permits the integer exponents in the original bilateral formula.",
+      "nonvacuity": "The upstream generating_equation theorem establishes the same identity for generatingSeries 3, including all degrees and all cutoffs.",
+      "quantifiers": "The summation index j ranges through all integers and the equation is imposed coefficientwise at every nonnegative degree and all sufficient cutoffs.",
+      "scope_and_credit": "The source is A381363 FORMULA (1), whose exponent is 3j-1. A381362 uses 2j-1 and is a separate conjecture. FORMULA (2) is an equivalent equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For j=0 the inverses have nonzero constant terms 1 and 2. For j<0 the normalization of the Laurent term gives nonnegative order, so omitted negative degrees vanish.",
+      "clause": "rational-laurent-interpretation",
+      "conclusion": "The rational Laurent identity is interpreted as coefficient equality. The integral coefficients of A are preserved under the rational embedding.",
+      "definitions": "HahnSeries.ofPowerSeries ℤ ℚ after PowerSeries.map (Int.castRingHom ℚ) embeds the formal power series into LaurentSeries ℚ, realizing Q((x)).",
+      "dependencies": "The upstream embed_coeff, laurent_normalization and zeroTerm_series (lines 243–246, 293–327, 411–419) establish coefficient preservation and regularity.",
+      "hypotheses": "The normalized A has constant term 1. The Laurent variable x is nonzero, and the factors receiving negative powers are nonzero by their orders or constant terms.",
+      "nonvacuity": "The construction generatingSeries 3 has constant coefficient one and the required rational Laurent identity by generating_equation.",
+      "quantifiers": "The embedding is used uniformly for every integer-coefficient A and every integer summation index j. Exponent subtraction occurs in ℤ.",
+      "scope_and_credit": "The Laurent interpretation makes the source bilateral equation precise using the fixed upstream definitions. The conjectured conclusion remains Hanna’s integral coefficient claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=K=0 includes j=0 only. The endpoint K=N is allowed. Negative-degree coefficients vanish because the normalized summands have nonnegative order.",
+      "clause": "finite-coefficient-window",
+      "conclusion": "The degree-zero coefficient equals 1/2 and all positive-degree coefficients equal zero. No arbitrary fixed truncation is substituted for the infinite bilateral identity.",
+      "definitions": "Finset.Icc (-(K : ℤ)) K is the inclusive interval. The coefficient extracted from each Laurent summand is (N : ℤ), and the right side is the coefficient of 1/2.",
+      "dependencies": "Use finite_window lines 58–62 with laurent_normalization lines 293–327, laurent_window lines 333–348 and generating_equation lines 386–391.",
+      "hypotheses": "The cutoff condition is justified for normalized A by the upstream finite_window and Laurent normalization. Positive j has order j, negative j=-k has order 3k².",
+      "nonvacuity": "The upstream generating_equation explicitly supplies the same forall N K premise, including N=0, K=N and all larger cutoffs.",
+      "quantifiers": "Every N and K are naturals with N≤K, equivalent to the source assumption N≥0 and integer K≥N. The sum covers every j in the integer interval [-K,K].",
+      "scope_and_credit": "The finite-window interpretation formalizes the original OEIS bilateral sum. It adds neither a bound on the desired coefficient indices nor a new independent conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0 the coefficient is 1 and excluded. The assertion starts at n=1 and ranges without upper bound over positive indices.",
+      "clause": "positive-index-congruence",
+      "conclusion": "The target is the affirmative congruence claim of COMMENTS line 200. It does not assert a converse or require the degree-zero coefficient to equal 2.",
+      "definitions": "PowerSeries.coeff n A denotes a(n), an integer. Integer remainder modulo positive 4 equals 2 exactly when a(n) is congruent to 2 modulo 4.",
+      "dependencies": "generating_unique at lines 454–460 identifies A with generatingSeries 3. Lines 194–196 identify its coefficient with a 3 n, and hanna_conjecture_a381363 at 495–496 proves its remainder.",
+      "hypotheses": "The only conditions on A are its source-defined normalization and bilateral equation. No finite check, parity condition or extra restriction on n is assumed.",
+      "nonvacuity": "Existence follows from generating_equation at c=3 and uniqueness from generating_unique. Thus the universal implication addresses the actual source series.",
+      "quantifiers": "For every A satisfying IsGeneratingSeries and every natural n with 0<n, the target asserts the residue equality. These indices are exactly the source positive integers.",
+      "scope_and_credit": "COMMENTS declares the sole conjecture of A381363 authored by Paul D. Hanna and dated Feb 21 2025 in AUTHOR. The fixed TrureTuring theorem is credited as the complete formal solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b71c307e2e1ae783f77edd9cc94921eb945b425373aa3bb71168de91c60f23b",
+  "repository": "lean4human/L4H-20261210-115009-E1A6-HannaA381363BilateralProductCubicModFour",
+  "reviewer_operation": "site-review-l5Y0UIOdwqAx5nU7fdkmzm7r5KfV5hGw6Iry7FSdE4M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS A381363 HTML contains one conjecture in COMMENTS line 200. NAME and FORMULA (1) give exactly the cubic bilateral equation, FORMULA introduction defines a(n), and OFFSET and EXAMPLE give the normalization. The frozen README and Target.lean account for the integral series, Laurent expression, both integer exponents, full coefficientwise equality, normalization, and universal positive-index congruence. FORMULA (2) gives the same identity rewritten via j↦−j. A381362 is a distinct quadratic entry and its sole conjecture is recorded independently. The general c≥2 theorem is subsequent TrureTuring evidence. The supplied source cross-references contain sequence descriptions and no further question.",
+  "source_digest": "4d012da4486c357533e098d67e9f9f03bc2988f3ac81cb8c11cd1928bad0f99e",
+  "target_id": "proposition"
+}
