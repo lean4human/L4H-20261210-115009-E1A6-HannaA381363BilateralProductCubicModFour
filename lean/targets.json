@@ -24,6 +24,30 @@
           "value": "该猜想把整个生成级数模四的约化刻画为 $1+2x/(1-x)$。"
         }
       },
+      "review": {
+        "boundary_cases": "At N=K=0 the sole term contributes 1/2, and normalization fixes a(0)=1. The congruence starts at n=1. For negative j the rewritten term has degree at least 3j², and positive j has order j, justifying the window.",
+        "correspondence": {
+          "conclusion": "The target asserts the original positive-index congruence, with integer remainder modulo the positive modulus four equal to two. The assertion is universal without any upper bound.",
+          "correspondence": "The two source factors, both exponents 3j−1, and rational constant 1/2 match exactly. Finite-window and Laurent normalization imply the bilateral expression has no negative-degree terms and its coefficients stabilize, so the finite-window equality agrees with the formal equation.",
+          "definitions": "A is an integer formal power series. The local embedding and Laurent term agree with upstream lines 240–241 and 260–264 at c=3. Degree extraction uses the Laurent coefficient map.",
+          "hypotheses": "The normalization and the equality of every nonnegative-degree coefficient for every sufficiently wide symmetric integer window constitute IsGeneratingSeries. They specify the source series.",
+          "reviewer": "site-review-l5Y0UIOdwqAx5nU7fdkmzm7r5KfV5hGw6Iry7FSdE4M",
+          "scope": "Only the c=3 A381363 conjecture is registered. The c=2 A381362 conjecture is a separate source item. The archived general theorem for c≥2 is later solution evidence, and FORMULA (2) describes the same generating series.",
+          "source_statement": "OEIS A381363, COMMENTS line 200, claims for n>0 that a(n)==2 (mod 4). NAME line 131 and FORMULA (1) line 243 supply the cubic bilateral equation. EXAMPLE line 261 starts at a(0)=1."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the equation directly. The proposed separate Solution.lean cites fixed TrureTuring generating_unique and hanna_conjecture_a381363, with coefficients identified by generatingSeries and PowerSeries.coeff_mk. Server elaboration and topic CI remain pending.",
+        "domains": "A belongs to PowerSeries ℤ, its image belongs to LaurentSeries ℚ, the summation index and all literal exponents are integers, and N, K and n are naturals. K≥N and n>0 recover the original applicable ranges.",
+        "evidence": {
+          "audit_sha256": "859915e2a4cae20eeddf8394e194666b6fd7d7b65eaa23f2dd363ac17ccc6714",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b71c307e2e1ae783f77edd9cc94921eb945b425373aa3bb71168de91c60f23b"
+        },
+        "nonvacuity": "The fixed upstream generating_equation c hc at c=3 supplies a solution fulfilling both conjuncts. generating_unique c hc at c=3 identifies every such A with generatingSeries 3.",
+        "preparer": "site-publication-24b90286f4aca9f7bae9cd95e83792e3c50a991d",
+        "reviewer": "site-review-l5Y0UIOdwqAx5nU7fdkmzm7r5KfV5hGw6Iry7FSdE4M",
+        "source_sha256": "4d012da4486c357533e098d67e9f9f03bc2988f3ac81cb8c11cd1928bad0f99e",
+        "target_digest": "84e08a1877bec02620a69de33a245b7b5a3b4316f1caacaa20478b054b66e61e"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "24b90286f4aca9f7bae9cd95e83792e3c50a991d",
         "sha256": "4d012da4486c357533e098d67e9f9f03bc2988f3ac81cb8c11cd1928bad0f99e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "84e08a1877bec02620a69de33a245b7b5a3b4316f1caacaa20478b054b66e61e"
     }
   }
