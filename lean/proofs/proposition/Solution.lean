@@ -6,9 +6,14 @@ open D5.S1.Recurrence.Bilateral.BilateralProductModFour in
 theorem wishpool_solution : wishpool_target_prop := by
   intro A hA n hn
   obtain ⟨h0, hEq⟩ := hA
+  have hTerm (j : ℤ) : laurentTerm 3 A j = HannaA381363.laurentTerm A j := by
+    have hThree : ((3 : ℕ) : ℤ) = (3 : ℤ) := rfl
+    simp only [laurentTerm, HannaA381363.laurentTerm, hThree,
+      embed, HannaA381363.embed] <;> rfl
   have hUnique : A = generatingSeries 3 := by
     apply generating_unique 3 (by decide) A h0
-    simpa only [HannaA381363.laurentTerm, HannaA381363.embed, laurentTerm, embed] using hEq
-  rw [hUnique]
-  simpa only [generatingSeries, PowerSeries.coeff_mk] using
-    (hanna_conjecture_a381363 n hn)
+    intro N K hNK
+    simp only [hTerm]
+    exact hEq N K hNK
+  rw [hUnique, generatingSeries, PowerSeries.coeff_mk]
+  exact hanna_conjecture_a381363 n hn
